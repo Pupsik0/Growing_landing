@@ -1,4 +1,4 @@
-const studentName = "Беко";
+const studentName = "Бек";
 const profession = "Ai engineer";
 const city = "Кочкор";
 const biog = "Hello I am a professional photographer";
