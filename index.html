@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeShop — портфолио</title>
+</head>
+<body>
+        <header class="header">
+            <div class="logo">CodeShop</div>
+
+            <input class="menu-toggle" type="checkbox" id="menu-toggle">
+            <label class="menu-button" for="menu-toggle" aria-label="Открыть меню">
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </label>
+
+            <nav class="menu">
+                <a href="landing.html">Главная</a>
+                <a href="katalog.html">Каталог</a>
+                <a href="#">Контакты</a>
+                <a href="index.html" aria-current="page">Обо мне</a>
+            </nav>
+
+            <button class="sign-in-button">Войти</button>
+        </header>
+
+
+        <hero class="statistics">
+            <div class="about">
+                <div>
+
+                    <h3 style = "opacity: 0.2; text-align: left;">Обо мне</h3>
+                    <h1 class="studentName">Aleksander</h1> 
+                    <p class="profession-title">Ai engineer</p>
+                    
+                    <div style = "display: flex;  flex-wrap: wrap; gap: 20px;">
+
+                        <h6 id="city">city</h6>
+                        <h6 id="age">age</h6>
+                        <h6 class="isstudent">isstudent</h6>
+                        
+                    </div>
+                </div>
+                <div class="contact" style="width: fit-content; text-align: left;">
+                    <h3>Контакты</h3>
+                    <p id="email">--</p>
+                    <p id="phone">--</p>
+                </div>
+            </div>
+        </hero>
+        <h1>Моя статистика</h1>
+        <div class="categories">
+            <div class="stat-card">
+                <h1 id="new_proj">new</h1>
+                <h3>Новых проектов</h3>
+            </div>
+            <div class="stat-card">
+                <h1 id="ended_proj">end</h1>
+                <h3>Завершено</h3>
+            </div>
+            <div class="stat-card">
+                <h1 class="average">aver</h1>
+                <h3>В среднем в месяц</h3>
+            </div>
+            <div class="stat-card">
+                <h1 id="study_month">month</h1>
+                <h3>Месяцев обучения</h3>
+            </div>
+            <div class="stat-card">
+                <h1 id="stat-projects">month</h1>
+                <h3>Всего проектов</h3>
+            </div>
+        </div>
+
+        <h1>Мой уровень разработчика</h1>
+        <div>
+            <hero class="categories">
+                <div class="about" style="display: flex; justify-content: space-around;">
+                    <div>
+                        <h1>Уровень</h1>
+                        <p id="stat-experience"></p>
+                    </div>
+                    <div>
+                        <h1>Возрастной статус</h1>
+                        <p id="isager"></p>
+                    </div>
+                    <div style="align-self: center;">
+                        <h3 id="canjun"></h3>
+                    </div>
+                </div>
+            </hero>
+        </div>
+
+        <h1>Доступ и стоимость услуг</h1>
+        <div>
+            <hero class="categories">
+                <div class="about" style="display: flex; justify-content: space-around;">
+                    <div>
+                        <h3 >Цена: <p id="baseprice"></p></h3>
+                    </div>
+                    <div>
+                        <h2>Скидка: <p id="skidka"></p></h2>
+                    </div>
+                    <div>
+                        <h2>Итоговая цена: <p id="newprice"></p></h2>
+                    </div>
+                </div>
+            </hero>
+        </div>
+
+       
+        <div>
+            <div class="project-selector">
+                <h1>Выбор категории проекта</h1>
+                <select id="projectType">
+                    <option value="web">Web-site</option>
+                    <option value="mobile">mobile-app</option>
+                    <option value="game">Game</option>
+                    <option value="design">Design</option>
+                </select>
+                <button id="checkbtn">Проверить</button>
+                <div class="title" id="result">
+                    <p class="title">Результат</p>
+                    <p id="projectCategory">---</p>
+                </div>
+            </div>
+        </div>
+
+        <h1>Информационная карта</h1>
+        <hero class="categories">
+            <div class="about">
+                <div style="display: flex; gap: 100px; width: fit-content; text-align: left; ">
+                    <div>
+                        <h4 style="opacity: 0.5;">Имя: </h4>
+                        <h4 style="opacity: 0.5;">Возраст </h4>
+                        <h4 style="opacity: 0.5;">Статус: </h4>
+                        <h4 style="opacity: 0.5;">Количество проектов: </h4>
+                        <h4 style="opacity: 0.5;">Уровень: </h4>
+                        <h4 style="opacity: 0.5;">Опыт в месяцах: </h4>
+                        <h4 style="opacity: 0.5;">Возможность претендовать на Junior:</h4>
+                        <h4 style="opacity: 0.5;">Выбранная категория:</h4>
+                        <h4 style="opacity: 0.5;">Описание проекта:</h4>
+                        <h4 style="opacity: 0.5;">Статус доступа:</h4>
+                        <h4 style="opacity: 0.5;">Исходная цена:</h4>
+                        <h4 style="opacity: 0.5;">Скидка:</h4>
+                        <h4 style="opacity: 0.5;">Итоговая стоимость:</h4>
+                        <h4 style="opacity: 0.5;">Статус проекта:</h4>
+
+
+                    </div>
+
+                    <div>
+                        <h4 id="student-name">1</h4>
+                        <h4 id="age">1</h4>
+                        <h4 id="isager">1</h4>
+                        <h4 id="projectsCount">1</h4>
+                        <h4 id="level">1</h4>
+                        <h4 id="experience">1</h4>
+                        <h4 id="canjun">1</h4>
+                        <h4 id="projectCategory">1</h4>
+                        <h4 id="resultdescr">1</h4>
+                        <h4 id="dostup">1</h4>
+                        <h4 id="baseprice">1</h4>
+                        <h4 id="skidka">1</h4>
+                        <h4 id="newprice">1</h4>
+                        <h4 id="projectstatus">1</h4>
+                    </div>
+                </div>
+            </div>
+        </hero>
+
+
+        <h1>Информация обо мне</h1>
+        <hero class="categories">
+            <div class="about">
+                <div style="display: flex; gap: 100px;width: fit-content; text-align: left; ">
+                    <div>
+                        <h4 style="opacity: 0.5;">Имя: </h4>
+                        <h4 style="opacity: 0.5;">Профессия: </h4>
+                        <h4 style="opacity: 0.5;">Город: </h4>
+                        <h4 style="opacity: 0.5;">Возраст: </h4>
+                        <h4 style="opacity: 0.5;">Студент: </h4>
+                        <h4 style="opacity: 0.5;">Описание: </h4>
+                        <h4 >All proj text:</h4>
+                        <h4 >All proj number:</h4>
+
+
+                    </div>
+
+                    <div>
+                        <h4 id="student-name">1</h4>
+                        <h4 id="profession">2</h4>
+                        <h4 class="city">3</h4>
+                        <h4 class="age">4</h4>
+                        <h4 class="isstudent">5</h4>
+                        <h4 id="biog">6</h4>
+                        <h4 id="all_proj_text">6</h4>
+                        <h4 id="all_proj_number">6</h4>
+                    </div>
+                </div>
+            </div>
+        </hero>
+</body>
+</html>

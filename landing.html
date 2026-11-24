@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Учебный проект Growing Landing — портфолио веб-разработчика">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Growing Landing — главная</title>
+</head>
+<body>
+    <header class="header" id="top">
+        <div class="logo">CodeShop</div>
+
+        <input class="menu-toggle" type="checkbox" id="menu-toggle">
+        <label class="menu-button" for="menu-toggle" aria-label="Открыть меню">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <nav class="menu" aria-label="Основная навигация">
+            <a href="landing.html" aria-current="page">Главная</a>
+            <a href="katalog.html">Каталог</a>
+            <a href="#contact">Контакты</a>
+            <a href="index.html">Обо мне</a>
+        </nav>
+
+        <a class="sign-in-button" href="index.html">Моя страница ↗</a>
+    </header>
+
+    <main class="landing-main">
+        <section class="landing-hero" aria-labelledby="landing-title">
+            <div class="landing-hero-copy">
+                <p class="landing-eyebrow"><span class="landing-online-dot"></span> Открыт к новым проектам</p>
+                <p class="landing-kicker">Привет! Я начинающий веб-разработчик 👋</p>
+                <h1 id="landing-title">Создаю сайты,<br>которые <span>впечатляют.</span></h1>
+                <p class="landing-description">Изучаю HTML, CSS и JavaScript. Постепенно превращаю этот лендинг в настоящее интерактивное портфолио.</p>
+                <div class="landing-actions">
+                    <a class="landing-action landing-action-primary" href="#projects">Мои работы <span>↗</span></a>
+                    <a class="landing-action landing-action-outline" href="#about">Обо мне</a>
+                </div>
+                <p class="landing-footnote"><span class="landing-tech-icons"><b>H</b><b>C</b><b>J</b></span> Один проект. Постоянный рост.</p>
+            </div>
+            <div class="landing-visual" aria-label="Пример кода портфолио">
+                <div class="landing-code-card">
+                    <div class="landing-code-header"><span>● ● ●</span><span>portfolio.js</span><span>✦</span></div>
+                    <pre><code>const developer = {
+  name: "Student",
+  skills: ["HTML", "CSS"],
+  learning: true,
+  next: "JavaScript"
+};</code></pre>
+                    <p>// Будем развивать на лекциях!</p>
+                </div>
+                <span class="landing-chip landing-chip-top">✦ Creative developer</span>
+                <span class="landing-chip landing-chip-bottom">⚡ Learning by building</span>
+            </div>
+        </section>
+
+        <div class="landing-ticker" aria-label="Технологии">
+            <span>HTML5</span><span aria-hidden="true">✳</span><span>CSS3</span><span aria-hidden="true">✳</span>
+            <span>RESPONSIVE</span><span aria-hidden="true">✳</span><span>GRID &amp; FLEX</span>
+            <span aria-hidden="true">✳</span><span>JAVASCRIPT</span>
+        </div>
+
+        <section class="landing-section" id="about" aria-labelledby="about-title">
+            <div class="landing-section-heading">
+                <div>
+                    <p class="landing-section-label">01 / Обо мне</p>
+                    <h2 id="about-title">Люблю превращать<br>идеи в <em>интерфейсы.</em></h2>
+                </div>
+                <p class="landing-intro">Этот сайт — мой учебный проект. С каждой новой темой он будет становиться функциональнее.</p>
+            </div>
+            <div class="landing-about-grid">
+                <article class="landing-info-card">
+                    <span class="landing-info-icon">✳</span>
+                    <h3>Учусь через практику</h3>
+                    <p>Каждую неделю добавляю новую возможность: от простых переменных до форм, фильтров и анимаций.</p>
+                    <div class="landing-pills"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                    <p class="landing-about-next">На сайте уже есть отдельная страница обо мне.</p>
+                    <a class="landing-inline-link" href="index.html">Подробнее обо мне ↗</a>
+                </article>
+                <aside class="landing-progress-card">
+                    <p class="landing-progress-caption">ПРОГРЕСС КУРСА</p>
+                    <div class="landing-progress-label"><strong>Growing Landing</strong><span>Старт</span></div>
+                    <div class="landing-progress-track"><span></span></div>
+                    <p>Сейчас сайт готов на HTML и CSS. JavaScript будем добавлять поэтапно.</p>
+                </aside>
+            </div>
+        </section>
+
+        <section class="landing-section" id="skills" aria-labelledby="skills-title">
+            <div class="landing-section-heading">
+                <div>
+                    <p class="landing-section-label">02 / Навыки</p>
+                    <h2 id="skills-title">Мои <em>умения.</em></h2>
+                </div>
+                <p class="landing-intro">Технологии и инструменты, с которыми я работаю.</p>
+            </div>
+            <div class="about landing-skills">
+                <div id="skills-list" aria-label="Список умений"></div>
+            </div>
+        </section>
+
+        <section class="landing-section landing-section-soft" id="services" aria-labelledby="services-title">
+            <div class="landing-section-inner">
+                <div class="landing-section-heading">
+                    <div>
+                        <p class="landing-section-label">03 / Чем занимаюсь</p>
+                        <h2 id="services-title">Что я могу <em>создать.</em></h2>
+                    </div>
+                    <p class="landing-intro">Услуги и их описание формируются на странице из данных JavaScript.</p>
+                </div>
+                <div id="services-lists"></div>
+            </div>
+        </section>
+
+        <section class="landing-section" id="projects" aria-labelledby="projects-title">
+            <div class="landing-section-heading">
+                <div>
+                    <p class="landing-section-label">04 / Портфолио</p>
+                    <h2 id="projects-title">Избранные <em>проекты.</em></h2>
+                </div>
+                <p class="landing-intro">Здесь собраны учебные примеры работ. Поиск и фильтры можно будет добавить позже.</p>
+            </div>
+            <div class="landing-projects">
+                <article class="landing-project-card landing-project-lilac">
+                    <div class="landing-project-art"><span>01</span></div>
+                    <div class="landing-project-meta"><div><h3>Creative Studio</h3><p>Лендинг · HTML / CSS</p></div><span>↗</span></div>
+                </article>
+                <article class="landing-project-card landing-project-mint">
+                    <div class="landing-project-art"><span>02</span></div>
+                    <div class="landing-project-meta"><div><h3>Digital Space</h3><p>Портфолио · Responsive</p></div><span>↗</span></div>
+                </article>
+            </div>
+            <p class="landing-project-count">Пока показаны 2 учебных проекта</p>
+        </section>
+
+        <section class="landing-section landing-section-soft" id="statistics" aria-labelledby="statistics-title">
+            <div class="landing-section-inner">
+                <div class="landing-section-heading">
+                    <div>
+                        <p class="landing-section-label">05 / Статистика</p>
+                        <h2 id="statistics-title">Мой путь <em>в цифрах.</em></h2>
+                    </div>
+                    <p class="landing-intro">Мои текущие показатели и навыки.</p>
+                </div>
+                <div class="landing-stats">
+                    <article><strong>7</strong><span>Проектов</span></article>
+                    <article><strong>7</strong><span>Месяцев обучения</span></article>
+                    <article><strong>5</strong><span>Навыков</span></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="landing-section" id="faq" aria-labelledby="faq-title">
+            <div class="landing-section-heading">
+                <div>
+                    <p class="landing-section-label">06 / Вопросы</p>
+                    <h2 id="faq-title">Частые <em>вопросы.</em></h2>
+                </div>
+                <p class="landing-intro">Коротко о сайте и проектах.</p>
+            </div>
+            <div class="landing-faq-list">
+                <article><h3>Как развивается этот сайт?</h3><p>На каждой лекции мы добавляем новую функциональность к одному проекту.</p></article>
+                <article><h3>Нужно ли знать JavaScript заранее?</h3><p>Нет. Начинаем с основ и постепенно переходим к интерактивности.</p></article>
+                <article><h3>Можно ли посмотреть проекты?</h3><p>Да, примеры находятся в разделе «Портфолио».</p></article>
+            </div>
+        </section>
+
+        <section class="landing-section landing-section-soft" id="reviews" aria-labelledby="reviews-title">
+            <div class="landing-section-inner">
+                <div class="landing-section-heading">
+                    <div>
+                        <p class="landing-section-label">07 / Отзывы</p>
+                        <h2 id="reviews-title">Что говорят <em>обо мне.</em></h2>
+                    </div>
+                    <p class="landing-intro">Пример отзыва об учебном проекте.</p>
+                </div>
+                <figure class="landing-review">
+                    <div class="landing-review-stars" aria-label="Пять звёзд">★★★★★</div>
+                    <blockquote>«Аккуратный адаптивный сайт и приятный интерфейс. Отличная учебная работа!»</blockquote>
+                    <figcaption><span class="landing-review-avatar" aria-hidden="true">АМ</span><span><strong>Алина М.</strong><small>Учебный отзыв (вымышленный)</small></span></figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="landing-section" id="greeting-section" aria-labelledby="greeting-title">
+            <div class="landing-greeting">
+                <div>
+                    <p class="landing-section-label">08 / Приветствие</p>
+                    <h2 id="greeting-title">Давайте <em>знакомиться.</em></h2>
+                    <p>Привет, будущий разработчик! 👋</p>
+                </div>
+                <div class="landing-greeting-input">
+                    <label for="visitor-name">Как вас зовут?</label>
+                    <div><input id="visitor-name" type="text" placeholder="Введите имя" disabled><button type="button" disabled>Поздороваться ↗</button></div>
+                    <small>Интерактивное приветствие появится позже.</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="landing-contact" id="contact" aria-labelledby="contact-title">
+            <div class="landing-contact-grid">
+                <div>
+                    <p class="landing-section-label">09 / Контакты</p>
+                    <h2 id="contact-title">Есть идея?<br><em>Давайте обсудим.</em></h2>
+                    <p>Оставьте сообщение, чтобы обсудить будущий проект.</p>
+                    <a class="landing-contact-email" href="mailto:hello@example.com">hello@example.com ↗</a>
+                </div>
+                <form class="landing-contact-form">
+                    <label for="contact-name">Ваше имя</label>
+                    <input id="contact-name" name="name" type="text" placeholder="Как вас зовут?">
+                    <label for="contact-email">Email</label>
+                    <input id="contact-email" name="email" type="email" placeholder="example@mail.com">
+                    <label for="contact-phone">Телефон (+996)</label>
+                    <input id="contact-phone" name="phone" type="tel" placeholder="+996700123456" autocomplete="tel">
+                    <label for="contact-message">Сообщение</label>
+                    <textarea id="contact-message" name="message" rows="4" placeholder="Расскажите о проекте"></textarea>
+                    <button class="landing-action landing-action-primary" type="button" disabled>Отправить сообщение ↗</button>
+                    <small>Форма пока демонстрационная.</small>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="landing-footer">
+        <a class="logo" href="landing.html">CodeShop</a>
+        <span>Учебный проект · Growing Landing</span>
+        <a href="#top">Наверх ↑</a>
+    </footer>
+</body>
+</html>
