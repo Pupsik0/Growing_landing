@@ -3,6 +3,7 @@
 <head>
 	<meta charset="UTF-8">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>CodeShop — каталог</title>
 </head>
@@ -25,7 +26,13 @@
             <a href="index.html">Обо мне</a>
         </nav>
 
-        <button class="sign-in-button">Войти</button>
+        <div class="header-actions">
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему" aria-pressed="false">
+                <span aria-hidden="true">☀️</span>
+                <span aria-hidden="true">🌙</span>
+            </button>
+            <button class="sign-in-button">Войти</button>
+        </div>
     </header>
 
     <main class="main">

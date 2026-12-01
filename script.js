@@ -278,12 +278,13 @@ function createServiceCard(service, index) {
 }
 
 function renderServices(services) {
-    document.querySelectorAll("#services-lists, .services-lists").forEach(element => {
-        element.replaceChildren();
-    });
+    const servicesList = document.querySelector("#services-lists");
+    if (!servicesList) return;
+
+    servicesList.replaceChildren();
     for (let i = 0; i < services.length; i++) {
         const serviceCard = createServiceCard(services[i], i);
-        document.querySelector("#services-lists").appendChild(serviceCard);
+        servicesList.appendChild(serviceCard);
     }
 }
 
@@ -291,3 +292,104 @@ renderSkills(developer.skills);
 developer.services[0].title = "Веб-сайты";
 renderServices(developer.services);
 
+const themeToggleButton = document.querySelector("#theme-toggle");
+const savedTheme = localStorage.getItem("theme");
+const isDarkThemeSaved = savedTheme === "dark";
+document.body.classList.toggle("dark-theme", isDarkThemeSaved);
+
+if (themeToggleButton) {
+    themeToggleButton.setAttribute("aria-pressed", String(isDarkThemeSaved));
+    themeToggleButton.addEventListener("click", () => {
+        const isDarkTheme = document.body.classList.toggle("dark-theme");
+        themeToggleButton.setAttribute("aria-pressed", String(isDarkTheme));
+        localStorage.setItem("theme", isDarkTheme ? "dark" : "light");
+    });
+}
+
+const faqQuestions = document.querySelectorAll(".landing-faq-list .faq-item");
+const questions = document.querySelectorAll(".faq-question");
+questions.forEach(btn => {
+    btn.addEventListener("click", () => {
+        const item = btn.closest(".faq-item");
+        const answer = document.getElementById(btn.getAttribute("aria-controls"));
+        const isOpen = item.classList.contains("active");
+
+        questions.forEach(other => {
+            const otherItem = other.closest(".faq-item");
+            const otherAnswer = document.getElementById(other.getAttribute("aria-controls"));
+            otherItem.classList.remove("active");
+            other.setAttribute("aria-expanded", "false");
+            otherAnswer.hidden = true;
+            other.querySelector(".faq-icon").textContent = "+";
+        });
+
+        if (!isOpen) {
+            item.classList.add("active");
+            btn.setAttribute("aria-expanded", "true");
+            answer.hidden = false;
+            btn.querySelector(".faq-icon").textContent = "−";
+        }
+    });
+});
+
+const reviews = [
+    {
+        text: "«Аккуратный адаптивный сайт и приятный интерфейс. Отличная учебная работа!»",
+        author: "Садыр Ж.",
+        avatar: "АМ",
+        note: "Учебный отзыв (вымышленный)",
+        rating: 5
+    },
+    {
+        text: "«Понятная структура и хорошая работа на экране телефона.»",
+        author: "Дональд Т.",
+        avatar: "ТК",
+        note: "Учебный отзыв (вымышленный)",
+        rating: 5
+    },
+    {
+        text: "«Видно, как проект развивается ужасно.»",
+        author: "Стив Д.",
+        avatar: "МА",
+        note: "Учебный отзыв (вымышленный)",
+        rating: 2
+    }
+];
+
+let currentIndex = 0;
+const reviewText = document.querySelector("#review-text");
+const reviewAuthor = document.querySelector("#review-author");
+const reviewAvatar = document.querySelector("#review-avatar");
+const reviewNote = document.querySelector("#review-note");
+const reviewStars = document.querySelector("#review-stars");
+const reviewCounter = document.querySelector("#review-counter");
+const previousReviewButton = document.querySelector("#review-previous");
+const nextReviewButton = document.querySelector("#review-next");
+
+function renderSlide() {
+    if (!reviewText || !reviewAuthor || !reviewAvatar || !reviewNote || !reviewStars || !reviewCounter) return;
+
+    const review = reviews[currentIndex];
+    reviewText.textContent = review.text;
+    reviewAuthor.textContent = review.author;
+    reviewAvatar.textContent = review.avatar;
+    reviewNote.textContent = review.note;
+    reviewStars.textContent = "★".repeat(review.rating);
+    reviewStars.setAttribute("aria-label", `Рейтинг: ${review.rating} из 5`);
+    reviewCounter.textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(reviews.length).padStart(2, "0")}`;
+}
+
+function nextSlide() {
+    currentIndex = (currentIndex + 1) % reviews.length;
+    renderSlide();
+}
+
+function prevSlide() {
+    currentIndex = (currentIndex - 1 + reviews.length) % reviews.length;
+    renderSlide();
+}
+
+previousReviewButton?.addEventListener("click", prevSlide);
+nextReviewButton?.addEventListener("click", nextSlide);
+
+renderSlide();

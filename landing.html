@@ -26,7 +26,13 @@
             <a href="index.html">Обо мне</a>
         </nav>
 
-        <a class="sign-in-button" href="index.html">Моя страница ↗</a>
+        <div class="header-actions">
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему" aria-pressed="false">
+                <span aria-hidden="true">☀️</span>
+                <span aria-hidden="true">🌙</span>
+            </button>
+            <a class="sign-in-button header-page-link" href="index.html"><span>Моя страница</span><span aria-hidden="true"> ↗</span></a>
+        </div>
     </header>
 
     <main class="landing-main">
@@ -163,9 +169,27 @@
                 <p class="landing-intro">Коротко о сайте и проектах.</p>
             </div>
             <div class="landing-faq-list">
-                <article><h3>Как развивается этот сайт?</h3><p>На каждой лекции мы добавляем новую функциональность к одному проекту.</p></article>
-                <article><h3>Нужно ли знать JavaScript заранее?</h3><p>Нет. Начинаем с основ и постепенно переходим к интерактивности.</p></article>
-                <article><h3>Можно ли посмотреть проекты?</h3><p>Да, примеры находятся в разделе «Портфолио».</p></article>
+                <article class="faq-item">
+                    <button class="faq-question" type="button" aria-controls="faq-answer-1" aria-expanded="false">
+                        <span>Как развивается этот сайт?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <p class="faq-answer" id="faq-answer-1" hidden>На каждой лекции мы добавляем новую функциональность к одному проекту.</p>
+                </article>
+                <article class="faq-item">
+                    <button class="faq-question" type="button" aria-controls="faq-answer-2" aria-expanded="false">
+                        <span>Нужно ли знать JavaScript заранее?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <p class="faq-answer" id="faq-answer-2" hidden>Нет. Начинаем с основ и постепенно переходим к интерактивности.</p>
+                </article>
+                <article class="faq-item">
+                    <button class="faq-question" type="button" aria-controls="faq-answer-3" aria-expanded="false">
+                        <span>Можно ли посмотреть проекты?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <p class="faq-answer" id="faq-answer-3" hidden>Да, примеры находятся в разделе «Портфолио».</p>
+                </article>
             </div>
         </section>
 
@@ -179,9 +203,19 @@
                     <p class="landing-intro">Пример отзыва об учебном проекте.</p>
                 </div>
                 <figure class="landing-review">
-                    <div class="landing-review-stars" aria-label="Пять звёзд">★★★★★</div>
-                    <blockquote>«Аккуратный адаптивный сайт и приятный интерфейс. Отличная учебная работа!»</blockquote>
-                    <figcaption><span class="landing-review-avatar" aria-hidden="true">АМ</span><span><strong>Алина М.</strong><small>Учебный отзыв (вымышленный)</small></span></figcaption>
+                    <div class="landing-review-stars" id="review-stars" aria-label="Рейтинг"></div>
+                    <blockquote id="review-text"></blockquote>
+                    <figcaption>
+                        <span class="landing-review-avatar" id="review-avatar" aria-hidden="true"></span>
+                        <span><strong id="review-author"></strong><small id="review-note"></small></span>
+                    </figcaption>
+                    <div class="landing-review-controls">
+                        <span id="review-counter" aria-live="polite"></span>
+                        <div>
+                            <button class="landing-review-button" id="review-previous" type="button" aria-label="Предыдущий отзыв">←</button>
+                            <button class="landing-review-button" id="review-next" type="button" aria-label="Следующий отзыв">→</button>
+                        </div>
+                    </div>
                 </figure>
             </div>
         </section>
