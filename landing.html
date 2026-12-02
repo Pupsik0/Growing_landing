@@ -128,19 +128,43 @@
                     <p class="landing-section-label">04 / Портфолио</p>
                     <h2 id="projects-title">Избранные <em>проекты.</em></h2>
                 </div>
-                <p class="landing-intro">Здесь собраны учебные примеры работ. Поиск и фильтры можно будет добавить позже.</p>
             </div>
-            <div class="landing-projects">
-                <article class="landing-project-card landing-project-lilac">
-                    <div class="landing-project-art"><span>01</span></div>
-                    <div class="landing-project-meta"><div><h3>Creative Studio</h3><p>Лендинг · HTML / CSS</p></div><span>↗</span></div>
-                </article>
-                <article class="landing-project-card landing-project-mint">
-                    <div class="landing-project-art"><span>02</span></div>
-                    <div class="landing-project-meta"><div><h3>Digital Space</h3><p>Портфолио · Responsive</p></div><span>↗</span></div>
-                </article>
+            <div class="projects-panel">
+                <div class="projects-toolbar">
+                    <div class="projects-categories" role="group" aria-label="Категории проектов">
+                        <button type="button" class="category landing-projects-filter active" data-category="all" aria-pressed="true">Все</button>
+                        <button type="button" class="category landing-projects-filter" data-category="landing" aria-pressed="false">Лендинги</button>
+                        <button type="button" class="category landing-projects-filter" data-category="shop" aria-pressed="false">Магазины</button>
+                        <button type="button" class="category landing-projects-filter" data-category="app" aria-pressed="false">Приложения</button>
+                    </div>
+                    <div class="projects-controls">
+                        <select id="tech" aria-label="Фильтр по технологии">
+                            <option value="all">Все технологии</option>
+                            <option value="HTML">HTML</option>
+                            <option value="CSS">CSS</option>
+                            <option value="JavaScript">JavaScript</option>
+                            <option value="React">React</option>
+                        </select>
+                        <select id="sort" aria-label="Сортировка проектов">
+                            <option value="default">Исходный порядок</option>
+                            <option value="title-asc">Название A–Z</option>
+                            <option value="title-desc">Название Z–A</option>
+                            <option value="rating-desc">Рейтинг по убыванию</option>
+                            <option value="year-desc">Сначала новые</option>
+                        </select>
+                    </div>
+                </div>
+                <p class="projects-count" id="count" aria-live="polite"></p>
+                <div class="projects-grid" id="projects-list" aria-label="Список проектов">
+                    // на этом месте JavaScript будет динамически добавлять карточки проектов из массива данных
+                </div>
+                <div class="projects-empty" id="empty-state" hidden>
+                    <p>Нет проектов, соответствующих выбранным фильтрам.</p>
+                </div>
+                <div class="projects-more">
+                    <button type="button" class="landing-action landing-action-primary" id="show-more" hidden>Показать ещё</button>
+                </div>
             </div>
-            <p class="landing-project-count">Пока показаны 2 учебных проекта</p>
         </section>
 
         <section class="landing-section landing-section-soft" id="statistics" aria-labelledby="statistics-title">

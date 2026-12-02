@@ -1681,4 +1681,244 @@ background: #091712;
         align-items: flex-start;
         flex-direction: column;
     }
+
+}
+
+/* =========================================================
+   Портфолио: фильтры, сортировка и карточки проектов
+   ========================================================= */
+
+/* hidden всегда скрывает элемент, даже если у него задан display */
+[hidden] {
+    display: none !important;
+}
+
+.projects-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+/* --- Панель фильтров (Flexbox) --- */
+.projects-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: 0 8px 24px rgb(23 42 58 / 4%);
+}
+
+.projects-categories,
+.projects-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-width: 0;
+}
+
+.landing-projects-filter {
+    min-height: 42px;
+    padding: 0.55rem 1.1rem;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink);
+    background: transparent;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+/* У кнопок есть класс .category (задание 02) — отменяем стили карточек каталога */
+.projects-categories .category {
+    min-width: auto;
+    margin: 0;
+    box-shadow: none;
+    text-align: center;
+    transform: none;
+}
+
+:root[data-theme="dark"] .projects-categories .category:not(.active),
+body.dark-theme .projects-categories .category:not(.active) {
+    border-color: var(--line);
+    background: transparent;
+}
+
+:root[data-theme="dark"] .projects-categories .category.active,
+body.dark-theme .projects-categories .category.active {
+    border-color: var(--accent);
+    color: var(--surface);
+    background: var(--accent);
+}
+
+.landing-projects-filter:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Выбранная категория — залитая акцентным цветом */
+.landing-projects-filter.active,
+.landing-projects-filter.active:hover {
+    border-color: var(--accent);
+    color: var(--surface);
+    background: var(--accent);
+    box-shadow: 0 6px 16px rgb(20 125 120 / 22%);
+}
+
+.projects-controls select {
+    min-height: 42px;
+    max-width: 100%;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--ink);
+    background: var(--surface);
+    font: inherit;
+    cursor: pointer;
+}
+
+.projects-count {
+    margin: 0;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+/* --- Карточки (CSS Grid) --- */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.projects-grid.is-empty {
+    display: none;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: 0 8px 24px rgb(23 42 58 / 4%);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.project-card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-3px);
+}
+
+.project-card-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 8 / 5;
+    object-fit: cover;
+    background: var(--accent-soft);
+}
+
+.project-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 18px 18px;
+}
+
+.project-card-title {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.project-card-description {
+    margin: 0;
+    font-size: 0.92rem;
+}
+
+/* Теги технологий — Flexbox */
+.project-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.project-card-tag {
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.project-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-size: 0.9rem;
+}
+
+.project-card-rating {
+    color: var(--highlight);
+    letter-spacing: 0.08em;
+}
+
+.project-card-year {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+/* --- Пустое состояние и «Показать ещё» --- */
+.projects-empty {
+    padding: 36px 20px;
+    border: 2px dashed var(--line);
+    border-radius: 18px;
+    text-align: center;
+}
+
+.projects-empty p {
+    margin: 0;
+}
+
+.projects-more {
+    display: flex;
+    justify-content: center;
+}
+
+/* --- Адаптив (media queries) --- */
+@media (max-width: 1024px) {
+    .projects-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 860px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .projects-controls,
+    .projects-controls select {
+        width: 100%;
+    }
 }

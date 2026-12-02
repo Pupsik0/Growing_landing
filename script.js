@@ -10,6 +10,133 @@ function setText(selector, value) {
         element.textContent = value;
     });
 }
+const projects = [
+
+  {
+    id: 1,
+    title: "Кофейня «Зерно»",
+    description: "Одностраничный сайт кофейни с меню, картой и формой бронирования столика.",
+    category: "landing",
+    technologies: ["HTML", "CSS"],
+    rating: 4,
+    year: 2023,
+    image: "images/landing-coffee.jpg",
+  },
+  {
+    id: 2,
+    title: "Фитнес-студия Pulse",
+    description: "Промо-страница студии с расписанием тренировок и анимированными блоками.",
+    category: "landing",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    rating: 5,
+    year: 2024,
+    image: "images/landing-fitness.jpg",
+  },
+  {
+    id: 3,
+    title: "Онлайн-курс по фотографии",
+    description: "Лендинг курса с программой, отзывами учеников и таймером до старта.",
+    category: "landing",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    rating: 3,
+    year: 2022,
+    image: "images/landing-photo.jpg",
+  },
+  {
+    id: 4,
+    title: "Конференция DevDays",
+    description: "Сайт IT-конференции со спикерами, программой и регистрацией участников.",
+    category: "landing",
+    technologies: ["HTML", "CSS"],
+    rating: 4,
+    year: 2025,
+    image: "images/landing-conference.jpg",
+  },
+
+
+  {
+    id: 5,
+    title: "Магазин кроссовок StepUp",
+    description: "Каталог с фильтрами по размеру и бренду, корзина и оформление заказа.",
+    category: "shop",
+    technologies: ["HTML", "CSS", "JavaScript", "React"],
+    rating: 5,
+    year: 2024,
+    image: "images/shop-sneakers.jpg",
+  },
+  {
+    id: 6,
+    title: "Цветочная лавка Bloom",
+    description: "Интернет-магазин букетов с выбором даты доставки и открытки.",
+    category: "shop",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    rating: 4,
+    year: 2023,
+    image: "images/shop-flowers.jpg",
+  },
+  {
+    id: 7,
+    title: "Книжный «Страница»",
+    description: "Магазин книг с поиском, рейтингами и списком избранного.",
+    category: "shop",
+    technologies: ["HTML", "CSS", "JavaScript", "React"],
+    rating: 3,
+    year: 2022,
+    image: "images/shop-books.jpg",
+  },
+  {
+    id: 8,
+    title: "Эко-товары GreenBox",
+    description: "Магазин натуральной косметики с подпиской на ежемесячные наборы.",
+    category: "shop",
+    technologies: ["HTML", "CSS", "React"],
+    rating: 4,
+    year: 2025,
+    image: "images/shop-eco.jpg",
+  },
+
+
+  {
+    id: 9,
+    title: "Трекер привычек HabitFlow",
+    description: "Приложение для отслеживания привычек со статистикой и сериями дней.",
+    category: "app",
+    technologies: ["HTML", "CSS", "JavaScript", "React"],
+    rating: 5,
+    year: 2025,
+    image: "images/app-habits.jpg",
+  },
+  {
+    id: 10,
+    title: "Погода Skycast",
+    description: "Прогноз погоды по геолокации с почасовым графиком и прогнозом на неделю.",
+    category: "app",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    rating: 4,
+    year: 2023,
+    image: "images/app-weather.jpg",
+  },
+  {
+    id: 11,
+    title: "Менеджер задач TaskBoard",
+    description: "Канбан-доска с перетаскиванием карточек и сохранением в localStorage.",
+    category: "app",
+    technologies: ["HTML", "CSS", "JavaScript", "React"],
+    rating: 5,
+    year: 2024,
+    image: "images/app-tasks.jpg",
+  },
+  {
+    id: 12,
+    title: "Калькулятор расходов Budgetly",
+    description: "Учёт доходов и расходов по категориям с диаграммами и экспортом.",
+    category: "app",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    rating: 2,
+    year: 2022,
+    image: "images/app-budget.jpg",
+  },
+];
 
 const age = 20;
 const ended_proj = 4;
@@ -393,3 +520,199 @@ previousReviewButton?.addEventListener("click", prevSlide);
 nextReviewButton?.addEventListener("click", nextSlide);
 
 renderSlide();
+
+// map создаёт НОВЫЙ массив; исходные объекты не меняются.
+const projectTitles = projects.map(project => project.title);
+console.log("Задание 04 — названия:", projectTitles);
+console.log("Только строки:", projectTitles.every(title => typeof title === "string"));
+console.log("Длина совпадает:", projectTitles.length === projects.length);
+
+const foundProject = projects.find(project => project.id === 5);
+console.log("Задание 05 — найден по id 5:", foundProject);
+
+const missingProject = projects.find(project => project.id === 999);
+console.log("Задание 05 — id 999:", missingProject); // undefined
+
+// find возвращает undefined, если ничего не нашёл.
+// У undefined нет свойств: missingProject.title вызовет TypeError
+// и остановит весь остальной скрипт. Поэтому сначала проверяем результат.
+if (missingProject) {
+    console.log(missingProject.title);
+} else {
+    console.log("Проект с id 999 не найден");
+}
+
+const hasReact = projects.some(project => project.technologies.includes("React"));
+const hasVue = projects.some(project => project.technologies.includes("Vue"));
+console.log("Задание 06 — есть React:", hasReact); // true
+console.log("Задание 06 — есть Vue:", hasVue);     // false
+
+function createProjectCard(project) {
+    const article = document.createElement("article");
+    article.classList.add("project-card");
+
+    const img = document.createElement("img");
+    img.classList.add("project-card-image");
+    img.src = project.image;
+    img.alt = project.title;
+    img.loading = "lazy";
+
+    const body = document.createElement("div");
+    body.classList.add("project-card-body");
+
+    const title = document.createElement("h3");
+    title.classList.add("project-card-title");
+    title.textContent = project.title;
+
+    const description = document.createElement("p");
+    description.classList.add("project-card-description");
+    description.textContent = project.description;
+
+    const tags = document.createElement("ul");
+    tags.classList.add("project-card-tags");
+    project.technologies.forEach(technology => {
+        const tag = document.createElement("li");
+        tag.classList.add("project-card-tag");
+        tag.textContent = technology;
+        tags.appendChild(tag);
+    });
+
+    const meta = document.createElement("div");
+    meta.classList.add("project-card-meta");
+
+    const rating = document.createElement("span");
+    rating.classList.add("project-card-rating");
+    rating.textContent = "★".repeat(project.rating) + "☆".repeat(5 - project.rating);
+    rating.setAttribute("aria-label", `Рейтинг: ${project.rating} из 5`);
+
+    const year = document.createElement("span");
+    year.classList.add("project-card-year");
+    year.textContent = project.year;
+
+    meta.appendChild(rating);
+    meta.appendChild(year);
+
+    body.appendChild(title);
+    body.appendChild(description);
+    body.appendChild(tags);
+    body.appendChild(meta);
+
+    article.appendChild(img);
+    article.appendChild(body);
+    return article;
+}
+
+const projectsList = document.querySelector("#projects-list");
+
+function renderProjects(projects, limit = 4) {
+    if (!projectsList) return;
+
+    projectsList.textContent = ""; // очистка — повторный вызов не дублирует карточки
+    projects.slice(0, limit).forEach(project => {
+        projectsList.appendChild(createProjectCard(project));
+    });
+}
+
+function filterProjects(projects, category = "all") {
+    if (category === "all") return projects;
+    return projects.filter(project => project.category === category);
+}
+
+function filterByTechnology(projects, technology = "all") {
+    if (technology === "all") return projects;
+    return projects.filter(project => project.technologies.includes(technology));
+}
+
+function sortProjects(projects, sortBy = "default") {
+    const copy = [...projects]; // копия — исходный массив не переставляется
+
+    switch (sortBy) {
+        case "title-asc":
+            return copy.sort((a, b) => a.title.localeCompare(b.title, "ru"));
+        case "title-desc":
+            return copy.sort((a, b) => b.title.localeCompare(a.title, "ru"));
+        case "rating-desc":
+            return copy.sort((a, b) => b.rating - a.rating);
+        case "year-desc":
+            return copy.sort((a, b) => b.year - a.year);
+        default:
+            return copy;
+    }
+}
+
+let category = "all";
+let technology = "all";
+let sortBy = "default";
+let limit = 4;
+
+const counter = document.querySelector("#count");
+
+function updateCounter(count) {
+    if (!counter) return;
+
+    const shown = Math.min(count, limit);
+    counter.textContent = `Найдено ${count} из ${projects.length} · показано ${shown}`;
+}
+
+const emptyState = document.querySelector("#empty-state");
+const showMoreButton = document.querySelector("#show-more");
+
+function updateEmptyState(projects) {
+    const isEmpty = projects.length === 0;
+
+    if (emptyState) emptyState.hidden = !isEmpty;
+    if (showMoreButton) showMoreButton.hidden = limit >= projects.length;
+    projectsList?.classList.toggle("is-empty", isEmpty);
+}
+
+function updateProjects() {
+    const byCategory = filterProjects(projects, category);
+    const byTechnology = filterByTechnology(byCategory, technology);
+    const sorted = sortProjects(byTechnology, sortBy);
+
+    renderProjects(sorted, limit);
+    updateCounter(sorted.length);
+    updateEmptyState(sorted);
+}
+
+function showMore() {
+    limit += 4;
+    updateProjects();
+}
+
+const categoryButtons = document.querySelectorAll(".projects-categories .category");
+const techSelect = document.querySelector("#tech");
+const sortSelect = document.querySelector("#sort");
+
+categoryButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        category = button.dataset.category;
+
+        categoryButtons.forEach(btn => {
+            const isActive = btn === button;
+            btn.classList.toggle("active", isActive);
+            btn.setAttribute("aria-pressed", String(isActive));
+        });
+
+        limit = 4;
+        updateProjects();
+    });
+});
+
+techSelect?.addEventListener("change", () => {
+    technology = techSelect.value;
+    limit = 4;
+    updateProjects();
+});
+
+sortSelect?.addEventListener("change", () => {
+    sortBy = sortSelect.value;
+    limit = 4;
+    updateProjects();
+});
+
+showMoreButton?.addEventListener("click", showMore);
+
+// Начальный вызов — после подключения событий
+updateProjects();
+
