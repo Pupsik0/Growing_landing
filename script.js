@@ -972,6 +972,9 @@ function orderService(serviceValue) {
         validateService();
     }
 
+
+    
+
     contactForm.scrollIntoView({ behavior: "smooth", block: "start" });
     // preventScroll: фокус не должен «дёрнуть» страницу и прервать плавную прокрутку
     nameInput.focus({ preventScroll: true });
