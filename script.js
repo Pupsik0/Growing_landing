@@ -750,3 +750,152 @@ searchClearButton?.addEventListener("click", () => {
 // Начальный вызов — после подключения событий
 updateProjects();
 
+
+// ======================================================
+// Форма обратной связи (задания 07–12)
+// ======================================================
+
+const contactForm = document.querySelector("#contact-form");
+
+const nameInput = document.querySelector("#contact-name");
+const nameError = document.querySelector("#contact-name-error");
+const emailInput = document.querySelector("#contact-email");
+const emailError = document.querySelector("#contact-email-error");
+const phoneInput = document.querySelector("#contact-phone");
+const phoneError = document.querySelector("#contact-phone-error");
+const serviceSelect = document.querySelector("#contact-service");
+const serviceError = document.querySelector("#contact-service-error");
+const messageInput = document.querySelector("#contact-message");
+const messageError = document.querySelector("#contact-message-error");
+const messageCounter = document.querySelector("#contact-message-counter");
+const consentInput = document.querySelector("#contact-consent");
+const consentError = document.querySelector("#contact-consent-error");
+
+// Как в теории: \p{L} — любая буква любого языка (флаг u), слова через пробел или дефис
+const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u;
+// Что-то@что-то.что-то, без пробелов
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// +996 и ровно девять цифр
+const phoneRe = /^\+996\d{9}$/;
+
+// Показывает ошибку под полем (или убирает её) и возвращает true/false.
+// Пустое сообщение = поле заполнено верно.
+function showResult(input, errorElement, message) {
+    const field = input.closest(".form-field");
+    const isValid = message === "";
+
+    errorElement.textContent = message;
+    field.classList.toggle("is-invalid", !isValid);
+    field.classList.toggle("is-valid", isValid);
+    input.setAttribute("aria-invalid", String(!isValid));
+
+    return isValid;
+}
+
+// Задание 08
+function validateName() {
+    const name = nameInput.value.trim();
+    let message = "";
+
+    if (name.length === 0) {
+        message = "Введите имя";
+    } else if (name.length < 2 || name.length > 50) {
+        message = "Имя должно содержать от 2 до 50 символов";
+    } else if (!nameRe.test(name)) {
+        message = "Только буквы, пробел или дефис";
+    }
+
+    return showResult(nameInput, nameError, message);
+}
+
+// Задание 09
+function validateEmail() {
+    const valid = emailRe.test(emailInput.value.trim());
+    return showResult(emailInput, emailError,
+        valid ? "" : "Введите корректный email");
+}
+
+// Задание 10
+function validatePhone() {
+    // Убираем пробелы, скобки и дефисы: "+996 (700) 123-456" → "+996700123456"
+    const phone = phoneInput.value.trim().replace(/[\s()-]/g, "");
+    const valid = phoneRe.test(phone);
+    return showResult(phoneInput, phoneError,
+        valid ? "" : "Формат: +996 и 9 цифр, например +996 (700) 123-456");
+}
+
+// Задание 12
+function validateService() {
+    const valid = serviceSelect.value !== "";
+    return showResult(serviceSelect, serviceError,
+        valid ? "" : "Выберите услугу");
+}
+
+function validateMessage() {
+    const length = messageInput.value.trim().length;
+    return showResult(messageInput, messageError,
+        length >= 10 && length <= 500 ? "" : "Сообщение должно содержать от 10 до 500 символов");
+}
+
+function validateConsent() {
+    return showResult(consentInput, consentError,
+        consentInput.checked ? "" : "Нужно согласие на обработку данных");
+}
+
+// Задание 11. Маска телефона
+// Достаём национальную часть номера (до 9 цифр, без кода 996)
+function getPhoneDigits(value) {
+    let digits = value.replace(/\D/g, ""); // \D — всё, что не цифра
+
+    // Код страны отрезаем, если он введён (+996...) или вставлен полный номер 996XXXXXXXXX
+    const hasPrefix = value.trim().startsWith("+996");
+    const isFullNumber = digits.startsWith("996") && digits.length > 9;
+    if (hasPrefix || isFullNumber) {
+        digits = digits.slice(3);
+    }
+
+    return digits.slice(0, 9); // не больше девяти цифр
+}
+
+function formatPhone(digits) {
+    let result = digits ? `+996 (${digits.slice(0, 3)}` : "";
+    if (digits.length > 3) result += `) ${digits.slice(3, 6)}`;
+    if (digits.length > 6) result += `-${digits.slice(6, 9)}`;
+    return result;
+}
+
+let previousPhoneDigits = "";
+
+phoneInput?.addEventListener("input", (event) => {
+    let digits = getPhoneDigits(phoneInput.value);
+
+    // Backspace стёр разделитель ")", " " или "-", а цифр осталось столько же.
+    // Без этой проверки маска вернула бы разделитель обратно и удаление «застряло» бы.
+    if (event.inputType === "deleteContentBackward" && digits === previousPhoneDigits) {
+        digits = digits.slice(0, -1);
+    }
+
+    phoneInput.value = formatPhone(digits); // пустые digits → пустое поле
+    previousPhoneDigits = digits;
+});
+
+// Задание 12. Счётчик символов сообщения
+function updateMessageCounter() {
+    messageCounter.textContent = `${messageInput.value.length} / 500`;
+}
+
+messageInput?.addEventListener("input", updateMessageCounter);
+
+// Задание 07. Один обработчик отправки (в задании 13 дополним его)
+contactForm?.addEventListener("submit", (event) => {
+    event.preventDefault(); // не перезагружать страницу
+
+    const formData = new FormData(contactForm);
+    const data = Object.fromEntries(formData);
+
+    // Неотмеченный checkbox в FormData не попадает вовсе,
+    // отмеченный приходит строкой "on". Приводим к понятному true/false.
+    data.consent = consentInput.checked;
+
+    console.log("Данные формы:", data);
+});
