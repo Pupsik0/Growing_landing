@@ -1652,6 +1652,34 @@ background: #091712;
     background: var(--success-soft);
 }
 
+/* Задание 14. Прокрутка к форме: отступ сверху под липкую шапку */
+.landing-contact-form {
+    scroll-margin-top: 110px;
+}
+
+/* Кнопка «Заказать» в карточке услуги — слева внизу, напротив стрелки */
+.service-order {
+    position: absolute;
+    left: 18px;
+    bottom: 18px;
+    min-height: 42px;
+    padding: 0.5rem 1.1rem;
+    border: 2px solid var(--accent);
+    border-radius: 999px;
+    color: var(--accent);
+    background: transparent;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.service-order:hover,
+.service-order:focus-visible {
+    color: var(--surface);
+    background: var(--accent);
+}
+
 /* Ошибка слева, счётчик символов справа (задание 12) */
 .form-hint-row {
     display: flex;

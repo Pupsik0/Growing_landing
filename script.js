@@ -292,11 +292,11 @@ const developer = {
 developer.skills.push("React");
 
 developer.services = [
-    { icon: "◈", title: "Лендинги", description: "Современные одностраничные сайты с понятной структурой." },
-    { icon: "▦", title: "Адаптивная вёрстка", description: "Аккуратные интерфейсы для телефона, планшета и компьютера." },
-    { icon: "⌘", title: "Интерактивность", description: "Кнопки, формы и динамические элементы — скоро на JavaScript." }
+    { icon: "◈", value: "website", title: "Лендинги", description: "Современные одностраничные сайты с понятной структурой." },
+    { icon: "▦", value: "responsive", title: "Адаптивная вёрстка", description: "Аккуратные интерфейсы для телефона, планшета и компьютера." },
+    { icon: "⌘", value: "interactive", title: "Интерактивность", description: "Кнопки, формы и динамические элементы — скоро на JavaScript." }
 ];
-developer.services.push({ icon: "✦", title: "SEO-оптимизация", description: "Повышение видимости сайта в поисковых системах." });
+developer.services.push({ icon: "✦", value: "seo", title: "SEO-оптимизация", description: "Повышение видимости сайта в поисковых системах." });
 
 document.querySelectorAll("#student-name, .studentName").forEach(element => {
     element.textContent = developer.name;
@@ -401,6 +401,17 @@ function createServiceCard(service, index) {
     article.append(title);
     article.append(description);
     article.append(arrow);
+
+    // Задание 14. Кнопка «Заказать»: значение услуги храним в data-service,
+    // оно совпадает с value одного из <option> в форме
+    const orderButton = document.createElement("button");
+    orderButton.type = "button";
+    orderButton.classList.add("service-order");
+    orderButton.dataset.service = service.value;
+    orderButton.textContent = "Заказать";
+    orderButton.addEventListener("click", () => orderService(orderButton.dataset.service));
+    article.append(orderButton);
+
     return article;
 }
 
@@ -886,9 +897,51 @@ function updateMessageCounter() {
 
 messageInput?.addEventListener("input", updateMessageCounter);
 
-// Задание 07. Один обработчик отправки (в задании 13 дополним его)
+const formStatus = document.querySelector("#contact-form-status");
+
+// Убирает зелёные/красные рамки и тексты ошибок со всех полей
+function clearFormState() {
+    contactForm.querySelectorAll(".form-field").forEach(field => {
+        field.classList.remove("is-valid", "is-invalid");
+    });
+    contactForm.querySelectorAll(".form-error").forEach(error => {
+        error.textContent = "";
+    });
+    contactForm.querySelectorAll("[aria-invalid]").forEach(input => {
+        input.removeAttribute("aria-invalid");
+    });
+}
+
+function showFormStatus(message) {
+    formStatus.textContent = message;
+    formStatus.classList.add("is-success");
+    formStatus.hidden = message === "";
+}
+
+// Задания 07 и 13. Один обработчик отправки
 contactForm?.addEventListener("submit", (event) => {
     event.preventDefault(); // не перезагружать страницу
+
+    // Каждую проверку вызываем ОТДЕЛЬНО — так выполнятся все шесть
+    // и все ошибки будут видны одновременно
+    const isNameValid = validateName();
+    const isEmailValid = validateEmail();
+    const isPhoneValid = validatePhone();
+    const isServiceValid = validateService();
+    const isMessageValid = validateMessage();
+    const isConsentValid = validateConsent();
+
+    // И только теперь объединяем результаты через &&
+    const isFormValid = isNameValid && isEmailValid && isPhoneValid &&
+        isServiceValid && isMessageValid && isConsentValid;
+
+    if (!isFormValid) {
+        showFormStatus(""); // прячем старое подтверждение, если было
+        // Форму НЕ очищаем — пользователь исправит только ошибки.
+        // Курсор — в первое поле с ошибкой
+        contactForm.querySelector('[aria-invalid="true"]')?.focus();
+        return;
+    }
 
     const formData = new FormData(contactForm);
     const data = Object.fromEntries(formData);
@@ -898,4 +951,28 @@ contactForm?.addEventListener("submit", (event) => {
     data.consent = consentInput.checked;
 
     console.log("Данные формы:", data);
+
+    // Локальное подтверждение — без отправки на сервер
+    const serviceName = serviceSelect.selectedOptions[0].textContent;
+    showFormStatus(`Спасибо, ${data.name.trim()}! Заявка на «${serviceName}» принята.`);
+
+    // Очистка после успеха
+    contactForm.reset();       // значения всех полей → исходные
+    clearFormState();          // reset() не трогает наши классы и тексты ошибок
+    updateMessageCounter();    // reset() не вызывает input → счётчик обновляем сами
+    previousPhoneDigits = "";  // память маски телефона тоже сбрасываем
 });
+
+// Задание 14. Связь карточек услуг с формой
+function orderService(serviceValue) {
+    serviceSelect.value = serviceValue;
+
+    // Если под списком уже висела ошибка «Выберите услугу» — убираем её
+    if (serviceSelect.closest(".form-field").classList.contains("is-invalid")) {
+        validateService();
+    }
+
+    contactForm.scrollIntoView({ behavior: "smooth", block: "start" });
+    // preventScroll: фокус не должен «дёрнуть» страницу и прервать плавную прокрутку
+    nameInput.focus({ preventScroll: true });
+}
