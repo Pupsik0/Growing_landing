@@ -556,7 +556,7 @@ function createProjectCard(project) {
     img.src = project.image;
     img.alt = project.title;
     img.loading = "lazy";
-
+    
     const body = document.createElement("div");
     body.classList.add("project-card-body");
 
@@ -623,6 +623,16 @@ function filterByTechnology(projects, technology = "all") {
     return projects.filter(project => project.technologies.includes(technology));
 }
 
+function searchProjects(projects, query = "") {
+    if (query === "") return projects;
+    const lowerQuery = query.toLowerCase();
+    return projects.filter(project =>
+        project.title.toLowerCase().includes(lowerQuery) ||
+        project.description.toLowerCase().includes(lowerQuery) ||
+        project.technologies.some(tech => tech.toLowerCase().includes(lowerQuery))
+    );
+}
+
 function sortProjects(projects, sortBy = "default") {
     const copy = [...projects]; // копия — исходный массив не переставляется
 
@@ -644,6 +654,7 @@ let category = "all";
 let technology = "all";
 let sortBy = "default";
 let limit = 4;
+let query = "";
 
 const counter = document.querySelector("#count");
 
@@ -666,7 +677,9 @@ function updateEmptyState(projects) {
 }
 
 function updateProjects() {
-    const byCategory = filterProjects(projects, category);
+    // Порядок по заданию 05: поиск → категория → технология → сортировка
+    const bySearch = searchProjects(projects, query);
+    const byCategory = filterProjects(bySearch, category);
     const byTechnology = filterByTechnology(byCategory, technology);
     const sorted = sortProjects(byTechnology, sortBy);
 
@@ -712,6 +725,27 @@ sortSelect?.addEventListener("change", () => {
 });
 
 showMoreButton?.addEventListener("click", showMore);
+
+// Задание 02 — поле поиска
+const searchInput = document.querySelector("#project-search");
+const searchClearButton = document.querySelector("#search-clear");
+
+searchInput?.addEventListener("input", () => {
+    // trim() убирает пробелы по краям, чтобы "  кофе " искало "кофе"
+    query = searchInput.value.trim();
+    limit = 4;
+    updateProjects();
+});
+
+searchClearButton?.addEventListener("click", () => {
+    // Присваивание value не вызывает событие input,
+    // поэтому обновляем список вручную
+    searchInput.value = "";
+    query = "";
+    limit = 4;
+    updateProjects();
+    searchInput.focus();
+});
 
 // Начальный вызов — после подключения событий
 updateProjects();

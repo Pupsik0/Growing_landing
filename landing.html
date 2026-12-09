@@ -138,6 +138,11 @@
                         <button type="button" class="category landing-projects-filter" data-category="app" aria-pressed="false">Приложения</button>
                     </div>
                     <div class="projects-controls">
+                        <div class="projects-search">
+                            <label for="project-search" class="visually-hidden">Поиск по проектам</label>
+                            <input type="search" id="project-search" placeholder="Поиск проекта…" autocomplete="off">
+                            <button type="button" id="search-clear" class="projects-search-clear" aria-label="Очистить поиск">✕</button>
+                        </div>
                         <select id="tech" aria-label="Фильтр по технологии">
                             <option value="all">Все технологии</option>
                             <option value="HTML">HTML</option>
