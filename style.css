@@ -11,6 +11,10 @@
     --accent-dark: #0c625e;
     --accent-soft: #e3f3f1;
     --highlight: #f2ad65;
+    --danger: #c62f3b;
+    --danger-soft: #fdecee;
+    --success: #1d8a4e;
+    --success-soft: #e6f6ec;
     --shadow: 0 16px 42px rgb(23 42 58 / 8%);
 }
 
@@ -26,6 +30,10 @@ body.dark-theme {
     --accent-dark: #9af8dc;
     --accent-soft: #15352e;
     --highlight: #ffc66d;
+    --danger: #ff8a93;
+    --danger-soft: #3a1a1e;
+    --success: #6fe0a0;
+    --success-soft: #133524;
     --shadow: 0 16px 42px rgb(0 0 0 / 38%);
 }
 
@@ -1486,6 +1494,7 @@ background: #091712;
 
 .landing-greeting-input input,
 .landing-contact-form input,
+.landing-contact-form select,
 .landing-contact-form textarea {
     width: 100%;
     min-height: 44px;
@@ -1545,11 +1554,6 @@ background: #091712;
     color: var(--ink);
 }
 
-.landing-contact-form input,
-.landing-contact-form textarea {
-    margin-bottom: 16px;
-}
-
 .landing-contact-form textarea {
     min-height: 110px;
     resize: vertical;
@@ -1557,6 +1561,135 @@ background: #091712;
 
 .landing-contact-form .landing-action {
     width: 100%;
+}
+
+/* --- Задание 06. Поля формы обратной связи --- */
+.form-field {
+    margin-bottom: 14px;
+}
+
+/* Два поля в строку на широком экране (email + телефон) */
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 14px;
+}
+
+.landing-contact-form select {
+    cursor: pointer;
+}
+
+.landing-contact-form input:focus-visible,
+.landing-contact-form select:focus-visible,
+.landing-contact-form textarea:focus-visible {
+    border-color: var(--accent);
+    outline: 3px solid var(--accent-soft);
+    outline-offset: 0;
+}
+
+.form-required {
+    color: var(--danger);
+}
+
+/* Чекбокс: квадрат слева, подпись справа, ошибка под ними */
+.form-field-checkbox {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 0 10px;
+}
+
+.landing-contact-form .form-field-checkbox input {
+    width: 20px;
+    min-height: 0;
+    height: 20px;
+    margin: 2px 0 0;
+    padding: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.landing-contact-form .form-field-checkbox label {
+    margin: 0;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.form-field-checkbox .form-error {
+    grid-column: 1 / -1;
+}
+
+/* Место для ошибки: пустое — не занимает места.
+   Два класса в селекторе — чтобы перебить body.dark-theme p в тёмной теме */
+.landing-contact-form .form-error {
+    margin: 6px 0 0;
+    color: var(--danger);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.landing-contact-form .form-error:empty {
+    display: none;
+}
+
+/* Состояние ошибки — класс .is-invalid ставит JavaScript на .form-field */
+.form-field.is-invalid input,
+.form-field.is-invalid select,
+.form-field.is-invalid textarea {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+}
+
+.form-field.is-invalid label {
+    color: var(--danger);
+}
+
+/* Состояние успеха — класс .is-valid */
+.form-field.is-valid input:not([type="checkbox"]),
+.form-field.is-valid select,
+.form-field.is-valid textarea {
+    border-color: var(--success);
+    background: var(--success-soft);
+}
+
+/* Ошибка слева, счётчик символов справа (задание 12) */
+.form-hint-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.form-counter {
+    margin: 6px 0 0 auto;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Общее сообщение под кнопкой */
+.form-status {
+    margin: 14px 0 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.form-status.is-success {
+    color: var(--success);
+    background: var(--success-soft);
+}
+
+.form-status.is-error {
+    color: var(--danger);
+    background: var(--danger-soft);
+}
+
+@media (max-width: 600px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
 }
 
 .landing-footer {
